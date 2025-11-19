@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Live API Transcriber</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gemini Live Transcriber</h1>
+            <p>Real-time audio transcription using Gemini Live API</p>
+        </header>
+
+        <div class="config-section">
+            <h2>Configuration</h2>
+            <div class="form-group">
+                <label for="authMode">Authentication Mode</label>
+                <select id="authMode">
+                    <option value="vertex">Vertex AI (Project ID + Token)</option>
+                    <option value="gemini">Gemini AI Studio (API Key)</option>
+                </select>
+            </div>
+
+            <div id="vertexConfig" class="auth-config">
+                <div class="form-group">
+                    <label for="projectId">Google Cloud Project ID</label>
+                    <input type="text" id="projectId" placeholder="e.g., my-project-id">
+                </div>
+                <div class="form-group">
+                    <label for="accessToken">Access Token</label>
+                    <input type="password" id="accessToken" placeholder="gcloud auth print-access-token">
+                </div>
+            </div>
+
+            <div id="geminiConfig" class="auth-config hidden">
+                <div class="form-group">
+                    <label for="apiKey">Gemini API Key</label>
+                    <input type="password" id="apiKey" placeholder="Get from aistudio.google.com">
+                </div>
+            </div>
+
+            <button id="connectBtn" class="primary-btn">Connect</button>
+        </div>
+
+        <div class="main-section hidden" id="mainSection">
+            <div class="controls">
+                <button id="micBtn" class="icon-btn" title="Start Microphone">
+                    <span class="material-icons">mic_off</span>
+                </button>
+                <span id="status">Connected</span>
+            </div>
+            
+            <div class="transcription-box">
+                <h3>Transcription</h3>
+                <div id="transcription" class="transcription-content"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="live-media-manager.js"></script>
+    <script src="gemini-live-api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
